@@ -19,7 +19,7 @@ function collectTextFiles(dir) {
 const publicFiles = collectTextFiles("public");
 const publicText = publicFiles.map(read).join("\\n");
 const checks = [
-  [pkg.version === "35.34.28", "Package version is 35.34.28"],
+  [pkg.version === "35.34.29", "Package version is 35.34.29"],
   [!contact.includes('href="/whatsapp"') && !contact.includes("Chat on WhatsApp"), "Contact page has no direct WhatsApp chat link"],
   [contact.includes('contact-whatsapp-qr-link') && contact.includes('src="/assets/vestige-whatsapp-qr.png"') && contact.includes("Open WhatsApp QR full size"), "WhatsApp QR code and full-size option remain available"],
   [contact.includes("Scan the Vestige Ltd QR code with the WhatsApp camera"), "Contact page explains QR-only WhatsApp contact"],
