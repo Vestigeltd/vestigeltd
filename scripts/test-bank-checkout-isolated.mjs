@@ -96,7 +96,7 @@ try {
   };
 
   let result = await call({ ...base, checkoutId: 'isolated-collection-no-token' });
-  assert.equal(result.status, 403);
+  assert.equal(result.status, 403, JSON.stringify({ status: result.status, body: result.body }));
   assert.match(result.body.message, /collection access/i);
 
   result = await call({
