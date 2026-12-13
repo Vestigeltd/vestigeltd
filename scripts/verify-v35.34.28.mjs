@@ -133,8 +133,8 @@ must(
 );
 
 must(
-  html.includes('/script.js?v=35.34.27'),
-  'Shop loads the V35.34.27 checkout script reference'
+  html.includes('/script.js?v=35.34.29'),
+  'Shop loads the V35.34.29 checkout script reference'
 );
 
 must(
@@ -149,8 +149,8 @@ must(
 );
 
 must(
-  pkg.version==='35.34.28',
-  'Package version is 35.34.28'
+  pkg.version==='35.34.29',
+  'Package version is 35.34.29'
 );
 
 /* V35.34.25 final presentation refinements */
