@@ -185,6 +185,7 @@ async function refreshDashboard(silent){
     updateDashboardCounts(recentOrdersCache);
     renderRecent(recentOrdersCache);
     renderStock(results[1].stock||{});
+    populateStockAdjustmentOptions(results[1].stock||{});
     renderAudit(auditEventsCache);
     renderExceptions(exceptionCache);
     var stockRows=Object.values(results[1].stock||{});
@@ -962,6 +963,47 @@ async function refreshConversionAnalytics(){
 
 
 
+function populateStockAdjustmentOptions(stock){
+  var select=document.getElementById('stockAdjustmentFlavour');
+  if(!select)return;
+  var selected=String(select.value||'');
+  var groups={
+    'BC10000':document.createElement('optgroup'),
+    'ELFA MASTER':document.createElement('optgroup'),
+    'ELFA PRO':document.createElement('optgroup')
+  };
+  Object.keys(groups).forEach(function(family){groups[family].label=family;});
+  var labels=Object.keys(stock||{}).sort(function(a,b){return a.localeCompare(b);});
+  var count=0;
+  labels.forEach(function(label){
+    var row=stock[label]||{};
+    var family=String(row.productFamily||'');
+    if(!Object.prototype.hasOwnProperty.call(groups,family))return;
+    var variant=String(row.variant||label.replace(/^BC10000\s*[·-]\s*/,'')).trim();
+    if(!variant)return;
+    var value=family==='BC10000'?variant:label;
+    var option=document.createElement('option');
+    option.value=value;
+    option.textContent=family==='BC10000'?'BC10000 · '+variant:label;
+    if(!row.itemId){
+      option.disabled=true;
+      option.textContent+=' — Zoho item mapping unavailable';
+    }
+    groups[family].appendChild(option);
+    count++;
+  });
+  select.replaceChildren();
+  var placeholder=document.createElement('option');
+  placeholder.value='';
+  placeholder.textContent=count?'Select product':'No configured inventory products returned';
+  select.appendChild(placeholder);
+  ['BC10000','ELFA MASTER','ELFA PRO'].forEach(function(family){
+    if(groups[family].children.length)select.appendChild(groups[family]);
+  });
+  if(selected&&Array.from(select.options).some(function(option){return option.value===selected&&!option.disabled;})){
+    select.value=selected;
+  }
+}
 var stockAdjustmentPreviewState=null;
 function stockAdjustmentPayload(){
   return {

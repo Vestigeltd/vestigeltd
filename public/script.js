@@ -238,9 +238,17 @@
     if(courierLockerWrap)courierLockerWrap.hidden=collection;
     if(collectionNote)collectionNote.hidden=!collection;
     if(courierLockerInput){
-      courierLockerInput.required=!collection;
-      courierLockerInput.disabled=collection;
-      if(collection)courierLockerInput.value='';
+      courierLockerInput.setCustomValidity('');
+      if(collection){
+        courierLockerInput.required=false;
+        courierLockerInput.removeAttribute('required');
+        courierLockerInput.value='';
+        courierLockerInput.disabled=true;
+      }else{
+        courierLockerInput.disabled=false;
+        courierLockerInput.required=true;
+        courierLockerInput.setAttribute('required','');
+      }
     }
     var label=document.getElementById('deliverySummaryLabel');
     if(label)label.textContent=collection?'Collection':'Courier Guy Locker';
@@ -809,8 +817,27 @@
     if(globalSoldOut){if(orderStatus)orderStatus.textContent='All currently listed ELFBAR products are sold out.';return;}
     if(checkoutBusy||checkoutToken)return;
     if(!cart.length){if(orderStatus)orderStatus.textContent='Add at least one product to your basket first.';return;}
+    var deliveryMethod=selectedDeliveryMethod();
+    if(deliveryMethod==='collection'&&!collectionAccessToken){
+      if(orderStatus)orderStatus.textContent='Collection access must be validated again before checkout.';
+      syncFulfilmentUi();
+      return;
+    }
+    if(courierLockerInput){
+      courierLockerInput.setCustomValidity('');
+      if(deliveryMethod==='collection'){
+        courierLockerInput.required=false;
+        courierLockerInput.removeAttribute('required');
+        courierLockerInput.value='';
+        courierLockerInput.disabled=true;
+      }else{
+        courierLockerInput.disabled=false;
+        courierLockerInput.required=true;
+        courierLockerInput.setAttribute('required','');
+      }
+    }
     if(!form.reportValidity())return;
-    var data=new FormData(form),payload={action:'prepare_bank_order',checkoutId:draftCheckoutId,collectionAccessToken:collectionAccessToken,customerName:String(data.get('name')||''),email:String(data.get('email')||''),mobile:String(data.get('mobile')||''),addressLine1:String(data.get('addressLine1')||''),addressLine2:String(data.get('addressLine2')||''),city:String(data.get('city')||''),province:String(data.get('province')||''),postalCode:String(data.get('postalCode')||''),country:String(data.get('country')||'South Africa'),deliveryMethod:selectedDeliveryMethod(),courierLocker:String(data.get('courierLocker')||''),items:cart.map(function(x){return {productKey:x.productKey,itemId:x.itemId,quantity:x.quantity};}),amount:cartGrandTotal()}
+    var data=new FormData(form),payload={action:'prepare_bank_order',checkoutId:draftCheckoutId,collectionAccessToken:deliveryMethod==='collection'?collectionAccessToken:'',customerName:String(data.get('name')||''),email:String(data.get('email')||''),mobile:String(data.get('mobile')||''),addressLine1:String(data.get('addressLine1')||''),addressLine2:String(data.get('addressLine2')||''),city:String(data.get('city')||''),province:String(data.get('province')||''),postalCode:String(data.get('postalCode')||''),country:String(data.get('country')||'South Africa'),deliveryMethod:deliveryMethod,courierLocker:deliveryMethod==='collection'?'Collection':String(data.get('courierLocker')||''),items:cart.map(function(x){return {productKey:x.productKey,itemId:x.itemId,quantity:x.quantity};}),amount:cartGrandTotal()}
 
 ;
     checkoutBusy=true;validateSelectedStock();if(orderStatus)orderStatus.textContent='Rechecking live stock and reserving your complete basket for bank payment…';if(paymentPanel)paymentPanel.hidden=true;
