@@ -156,6 +156,17 @@ try {
   assert.match(result.body.message || '', /selected Zoho Books Item no longer exists/i);
   assert.doesNotMatch(result.body.message || '', /locker|required collection access|invalid total/i);
 
+  const validCourier = await call({
+    ...base,
+    checkoutId: 'isolated-courier-valid-locker',
+    deliveryMethod: 'courier_locker',
+    courierLocker: 'LOCKER123',
+    amount: 360
+  });
+  assert.equal(validCourier.status, 409, JSON.stringify(validCourier.body));
+  assert.match(validCourier.body.message || '', /selected Zoho Books Item no longer exists/i);
+  assert.doesNotMatch(validCourier.body.message || '', /locker|required collection access|invalid total/i);
+
   const wrongTotal = await call({
     ...base,
     checkoutId: 'isolated-collection-valid-token',
@@ -175,6 +186,7 @@ try {
   console.log('PASS invalid collection token is rejected');
   console.log('PASS valid collection authorisation passes server validation');
   console.log('PASS valid collection reaches isolated stock preflight without creating a live order');
+  console.log('PASS valid courier locker reaches isolated stock preflight without creating a live order');
   console.log('PASS server rejects manipulated checkout totals');
   console.log('PASS all Zoho requests were intercepted by deterministic mocks; no live integrations were used');
 } finally {
