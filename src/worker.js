@@ -4165,8 +4165,9 @@ If you received this email, Worker owner alerts are operational.`
     __name2(adminApplyProductPriceSync, "adminApplyProductPriceSync");
     function validateOwnerStockAdjustmentInput(input) {
       const flavour = cleanText(input?.flavour, 80);
-      if (!ALLOWED_FLAVOURS.has(flavour)) {
-        const e = new TypeError("Select a valid BC10000 flavour.");
+      const isConfiguredInventoryProduct = ALLOWED_FLAVOURS.has(flavour) || Object.prototype.hasOwnProperty.call(OWNER_INVENTORY_PRODUCTS, flavour);
+      if (!isConfiguredInventoryProduct) {
+        const e = new TypeError("Select a valid configured website inventory product.");
         e.statusCode = 400;
         throw e;
       }
@@ -4210,12 +4211,48 @@ If you received this email, Worker owner alerts are operational.`
     }
     __name(ownerStockAdjustmentFingerprint, "ownerStockAdjustmentFingerprint");
     __name2(ownerStockAdjustmentFingerprint, "ownerStockAdjustmentFingerprint");
+    async function resolveOwnerStockAdjustmentProduct(flavour, forceFresh = true) {
+      const ownerSpec = OWNER_INVENTORY_PRODUCTS[flavour];
+      if (!ownerSpec) {
+        const item = await resolveSelectedProductItem(flavour, "", forceFresh);
+        return { item, snapshot: buildStockSnapshot(flavour, item, 1) };
+      }
+
+      await discoverOwnerInventoryCatalog(forceFresh);
+      const itemId = resolvedOwnerInventoryItemIds.get(flavour);
+      if (!itemId) {
+        const e = new Error(ownerInventoryResolutionErrors.get(flavour) || `Active Zoho item for ${ownerSpec.sku} (${flavour}) could not be resolved.`);
+        e.statusCode = 409;
+        throw e;
+      }
+
+      let item = await getItemById(itemId);
+      if (!item || ownerInventoryItemMatchScore(item, ownerSpec) < 180) {
+        resolvedOwnerInventoryItemIds.delete(flavour);
+        cachedOwnerInventoryCatalogUntil = 0;
+        if (!forceFresh) return resolveOwnerStockAdjustmentProduct(flavour, true);
+        const e = new Error(`Zoho item mapping for ${ownerSpec.sku} (${flavour}) could not be verified.`);
+        e.statusCode = 409;
+        throw e;
+      }
+
+      let snapshot = buildOwnerInventorySnapshot(flavour, ownerSpec, item);
+      if (snapshot.reason === "Stock quantity is not configured in Zoho Books") {
+        const fullItem = await getItemById(item.item_id);
+        if (fullItem && ownerInventoryItemMatchScore(fullItem, ownerSpec) >= 180) {
+          item = fullItem;
+          snapshot = buildOwnerInventorySnapshot(flavour, ownerSpec, item);
+        }
+      }
+      return { item, snapshot };
+    }
+    __name(resolveOwnerStockAdjustmentProduct, "resolveOwnerStockAdjustmentProduct");
+    __name2(resolveOwnerStockAdjustmentProduct, "resolveOwnerStockAdjustmentProduct");
     async function buildOwnerStockAdjustmentPlan(input, forceFresh = true) {
       const clean = validateOwnerStockAdjustmentInput(input);
-      const item = await resolveSelectedProductItem(clean.flavour, "", forceFresh);
-      const snapshot = buildStockSnapshot(clean.flavour, item, 1);
-      if (!snapshot.itemId || !Number.isFinite(Number(snapshot.stock))) {
-        const e = new Error("Live Zoho stock could not be verified for this flavour.");
+      const { item, snapshot } = await resolveOwnerStockAdjustmentProduct(clean.flavour, forceFresh);
+      if (!snapshot.itemId || !snapshot.locationId || !Number.isFinite(Number(snapshot.stock))) {
+        const e = new Error("Live Zoho stock and its inventory location could not be verified for this product.");
         e.statusCode = 409;
         throw e;
       }
@@ -4250,7 +4287,7 @@ If you received this email, Worker owner alerts are operational.`
       const plan = {
         ...clean,
         itemId: String(snapshot.itemId),
-        itemName: snapshot.itemName || PRODUCT_NAMES[clean.flavour],
+        itemName: snapshot.itemName || item?.name || clean.flavour,
         locationId: snapshot.locationId || null,
         zohoStock,
         websiteReserved,
