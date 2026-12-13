@@ -34,4 +34,5 @@ for(const [ok,label] of checks){
   if(!ok)failures++;
 }
 assert.equal(failures,0,'Checkout/stock-adjustment regression verification failed');
-console.log('\\nV35.34.29 checkout and stock-adjustment regression verification PASSED.');
+console.log('');
+console.log('V35.34.29 checkout and stock-adjustment regression verification PASSED.');
