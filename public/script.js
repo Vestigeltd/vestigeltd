@@ -33,14 +33,14 @@
     Object.freeze({productKey:'bc10000:blue-razz-ice',family:'BC10000',variant:'Blue Razz Ice',displayName:'ELFBAR BC10000 · Blue Razz Ice',unitPrice:300}),
     Object.freeze({productKey:'bc10000:strawberry-kiwi-ice',family:'BC10000',variant:'Strawberry Kiwi Ice',displayName:'ELFBAR BC10000 · Strawberry Kiwi Ice',unitPrice:300}),
     Object.freeze({productKey:'bc10000:watermelon-ice',family:'BC10000',variant:'Watermelon Ice',displayName:'ELFBAR BC10000 · Watermelon Ice',unitPrice:300}),
-    Object.freeze({productKey:'elfa-master:dark-cosmo',family:'ELFA MASTER',variant:'Dark Cosmo',displayName:'ELFA MASTER · Dark Cosmo + Miami Mint',unitPrice:220}),
-    Object.freeze({productKey:'elfa-master:dusty-pink',family:'ELFA MASTER',variant:'Dusty Pink',displayName:'ELFA MASTER · Dusty Pink + Peach Ice',unitPrice:220}),
-    Object.freeze({productKey:'elfa-master:black-knight',family:'ELFA MASTER',variant:'Black Knight',displayName:'ELFA MASTER · Black Knight + Pink Lemonade',unitPrice:220}),
-    Object.freeze({productKey:'elfa-pro:grape',family:'ELFA PRO',variant:'Grape',displayName:'ELFA PRO · Grape · 2-pod pack',unitPrice:120}),
-    Object.freeze({productKey:'elfa-pro:peach-ice',family:'ELFA PRO',variant:'Peach Ice',displayName:'ELFA PRO · Peach Ice · 2-pod pack',unitPrice:120}),
-    Object.freeze({productKey:'elfa-pro:watermelon',family:'ELFA PRO',variant:'Watermelon',displayName:'ELFA PRO · Watermelon · 2-pod pack',unitPrice:120}),
-    Object.freeze({productKey:'elfa-pro:miami-mint',family:'ELFA PRO',variant:'Miami Mint',displayName:'ELFA PRO · Miami Mint · 2-pod pack',unitPrice:120}),
-    Object.freeze({productKey:'elfa-pro:spearmint',family:'ELFA PRO',variant:'Spearmint',displayName:'ELFA PRO · Spearmint · 2-pod pack',unitPrice:120})
+    Object.freeze({productKey:'elfa-master:dark-cosmo',family:'ELFA MASTER',variant:'Dark Cosmo',displayName:'ELFA MASTER · Dark Cosmo + Miami Mint',unitPrice:200}),
+    Object.freeze({productKey:'elfa-master:dusty-pink',family:'ELFA MASTER',variant:'Dusty Pink',displayName:'ELFA MASTER · Dusty Pink + Peach Ice',unitPrice:200}),
+    Object.freeze({productKey:'elfa-master:black-knight',family:'ELFA MASTER',variant:'Black Knight',displayName:'ELFA MASTER · Black Knight + Pink Lemonade',unitPrice:200}),
+    Object.freeze({productKey:'elfa-pro:grape',family:'ELFA PRO',variant:'Grape',displayName:'ELFA PRO · Grape · 2-pod pack',unitPrice:100}),
+    Object.freeze({productKey:'elfa-pro:peach-ice',family:'ELFA PRO',variant:'Peach Ice',displayName:'ELFA PRO · Peach Ice · 2-pod pack',unitPrice:100}),
+    Object.freeze({productKey:'elfa-pro:watermelon',family:'ELFA PRO',variant:'Watermelon',displayName:'ELFA PRO · Watermelon · 2-pod pack',unitPrice:100}),
+    Object.freeze({productKey:'elfa-pro:miami-mint',family:'ELFA PRO',variant:'Miami Mint',displayName:'ELFA PRO · Miami Mint · 2-pod pack',unitPrice:100}),
+    Object.freeze({productKey:'elfa-pro:spearmint',family:'ELFA PRO',variant:'Spearmint',displayName:'ELFA PRO · Spearmint · 2-pod pack',unitPrice:100})
   ]);
   var PRODUCT_VARIANTS_BY_KEY={};
   PRODUCT_VARIANTS.forEach(function(spec){PRODUCT_VARIANTS_BY_KEY[spec.productKey]=spec;});
