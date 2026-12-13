@@ -152,7 +152,8 @@ try {
     checkoutId: 'isolated-collection-valid-token',
     collectionAccessToken: tokenResult.body.collectionAccessToken
   });
-  assert.equal(result.status, 503, JSON.stringify(result.body));
+  assert.equal(result.status, 409, JSON.stringify(result.body));
+  assert.match(result.body.message || '', /selected Zoho Books Item no longer exists/i);
   assert.doesNotMatch(result.body.message || '', /locker|required collection access|invalid total/i);
 
   const wrongTotal = await call({
