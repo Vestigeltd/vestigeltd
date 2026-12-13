@@ -26,7 +26,7 @@ assert.match(submit, /var deliveryMethod=selectedDeliveryMethod\(\)/);
 assert.match(submit, /deliveryMethod==='collection'&&!collectionAccessToken/);
 assert.match(submit, /if\(!form\.reportValidity\(\)\)return/);
 assert.match(submit, /collectionAccessToken:deliveryMethod==='collection'\?collectionAccessToken:''/);
-assert.match(submit, /courierLocker:deliveryMethod==='collection'\?'Collection':String\(data\.get\('courierLocker'\)\|\|' '\)/);
+assert.match(submit, /courierLocker:deliveryMethod==='collection'\?'Collection':String\(data\.get\('courierLocker'\)\|\|''\)/);
 
 // Server remains authoritative: collection bypasses courier locker validation but requires a
 // checkout-bound access token; courier fulfilment still validates the locker code.
