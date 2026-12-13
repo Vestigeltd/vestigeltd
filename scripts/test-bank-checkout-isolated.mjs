@@ -52,14 +52,33 @@ const env = {
   ALLOWED_ORIGIN: 'https://vestigeltd.co.za',
   CHECKOUT_SIGNING_SECRET: 'isolated-checkout-test-secret-32-bytes-minimum',
   VESTIGE_COLLECTION_ACCESS_CODE: 'LOCAL-TEST-COLLECTION-CODE',
-  // Deliberately no Zoho, Resend, bank or production credentials.
+  // Synthetic credentials satisfy the Worker's startup guard; the fetch stub below
+  // intercepts every Zoho call and never permits a real outbound request.
+  ZOHO_CLIENT_ID: 'isolated-test-client',
+  ZOHO_CLIENT_SECRET: 'isolated-test-secret',
+  ZOHO_REFRESH_TOKEN: 'isolated-test-refresh-token',
+  ZOHO_ORGANIZATION_ID: 'isolated-test-organisation'
 };
 
 const originalFetch = globalThis.fetch;
 const externalRequests = [];
 globalThis.fetch = async (input) => {
-  externalRequests.push(String(input));
-  throw new Error('External network access is disabled in the isolated checkout test.');
+  const url = new URL(String(input));
+  externalRequests.push(url.toString());
+  if (url.hostname === 'accounts.zoho.com' && url.pathname === '/oauth/v2/token') {
+    return new Response(JSON.stringify({
+      access_token: 'isolated-fake-access-token',
+      api_domain: 'https://www.zohoapis.com',
+      expires_in: 3600
+    }), { status: 200, headers: { 'content-type': 'application/json' } });
+  }
+  if (url.hostname === 'www.zohoapis.com' && url.pathname.startsWith('/books/')) {
+    return new Response(JSON.stringify({
+      code: 1,
+      message: 'Isolated test deliberately blocks Zoho Books operations.'
+    }), { status: 503, headers: { 'content-type': 'application/json' } });
+  }
+  throw new Error(`Blocked unexpected external request in isolated test: ${url.origin}`);
 };
 
 try {
@@ -133,7 +152,7 @@ try {
     checkoutId: 'isolated-collection-valid-token',
     collectionAccessToken: tokenResult.body.collectionAccessToken
   });
-  assert.equal(result.status, 503);
+  assert.equal(result.status, 503, JSON.stringify(result.body));
   assert.doesNotMatch(result.body.message || '', /locker|required collection access|invalid total/i);
 
   const wrongTotal = await call({
@@ -145,14 +164,18 @@ try {
   assert.equal(wrongTotal.status, 400);
   assert.match(wrongTotal.body.message, /total/i);
 
-  assert.equal(externalRequests.length, 0, 'isolated test must make no outbound network requests');
+  assert.ok(externalRequests.length > 0, 'valid checkout should reach the mocked Zoho stock preflight');
+  assert.ok(externalRequests.every((url) => {
+    const host = new URL(url).hostname;
+    return host === 'accounts.zoho.com' || host === 'www.zohoapis.com';
+  }), 'all external calls must be intercepted to the explicit Zoho mocks');
   console.log('PASS collection rejects missing authorisation');
   console.log('PASS courier rejects missing locker');
   console.log('PASS invalid collection token is rejected');
   console.log('PASS valid collection authorisation passes server validation');
   console.log('PASS valid collection reaches isolated stock preflight without creating a live order');
   console.log('PASS server rejects manipulated checkout totals');
-  console.log('PASS no outbound network requests or live integrations were used');
+  console.log('PASS all Zoho requests were intercepted by deterministic mocks; no live integrations were used');
 } finally {
   globalThis.fetch = originalFetch;
   fs.rmSync(temporaryWorker, { force: true });
