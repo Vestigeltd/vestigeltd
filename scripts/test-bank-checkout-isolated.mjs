@@ -138,7 +138,7 @@ try {
 
   const wrongTotal = await call({
     ...base,
-    checkoutId: 'isolated-wrong-total',
+    checkoutId: 'isolated-collection-valid-token',
     collectionAccessToken: tokenResult.body.collectionAccessToken,
     amount: 359
   });
