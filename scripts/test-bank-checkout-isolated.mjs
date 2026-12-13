@@ -133,7 +133,7 @@ try {
     checkoutId: 'isolated-invalid-collection-code',
     collectionAccessToken: 'invalid.token'
   });
-  assert.ok([401, 403].includes(result.status));
+  assert.equal(result.status, 401);
   assert.match(result.body.message, /token|collection access/i);
 
   const tokenResult = await call({
