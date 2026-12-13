@@ -21,7 +21,7 @@ assert.match(fulfilmentUi, /courierLockerInput\.value=''/);
 assert.match(fulfilmentUi, /courierLockerInput\.required=true/);
 
 // Checkout submission must re-read the selected method and validate collection authorisation.
-const submit = section(client, "if(form)form.addEventListener('submit',async function(event){", 'if(deliveryMethodInputs', 'checkout submit handler');
+const submit = section(client, "if(form)form.addEventListener('submit',async function(event){", 'document.addEventListener(\'click\'', 'checkout submit handler');
 assert.match(submit, /var deliveryMethod=selectedDeliveryMethod\(\)/);
 assert.match(submit, /deliveryMethod==='collection'&&!collectionAccessToken/);
 assert.match(submit, /if\(!form\.reportValidity\(\)\)return/);
