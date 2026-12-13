@@ -72,11 +72,17 @@ globalThis.fetch = async (input) => {
       expires_in: 3600
     }), { status: 200, headers: { 'content-type': 'application/json' } });
   }
+  if (url.hostname === 'www.zohoapis.com' && url.pathname.startsWith('/books/') && url.pathname.endsWith('/items')) {
+    return new Response(JSON.stringify({ code: 0, items: [] }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' }
+    });
+  }
   if (url.hostname === 'www.zohoapis.com' && url.pathname.startsWith('/books/')) {
-    return new Response(JSON.stringify({
-      code: 1,
-      message: 'Isolated test deliberately blocks Zoho Books operations.'
-    }), { status: 503, headers: { 'content-type': 'application/json' } });
+    return new Response(JSON.stringify({ code: 1, message: 'Blocked by isolated test mock.' }), {
+      status: 503,
+      headers: { 'content-type': 'application/json' }
+    });
   }
   throw new Error(`Blocked unexpected external request in isolated test: ${url.origin}`);
 };
