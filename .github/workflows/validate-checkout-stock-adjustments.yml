@@ -1,0 +1,33 @@
+name: Validate checkout and owner stock adjustments
+
+on:
+  push:
+    branches:
+      - fix/checkout-fulfilment-owner-stock-adjustments-2026-12-13
+  pull_request:
+    branches:
+      - development
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Full source, regression and build checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out development source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run complete repository validation
+        run: npm run check
