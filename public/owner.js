@@ -979,7 +979,7 @@ function populateStockAdjustmentOptions(stock){
     var row=stock[label]||{};
     var family=String(row.productFamily||'');
     if(!Object.prototype.hasOwnProperty.call(groups,family))return;
-    var variant=String(row.variant||label.replace(/^BC10000\\s*[·-]\\s*/,'')).trim();
+    var variant=String(row.variant||label.replace(/^BC10000\s*[·-]\s*/,'')).trim();
     if(!variant)return;
     var value=family==='BC10000'?variant:label;
     var option=document.createElement('option');
