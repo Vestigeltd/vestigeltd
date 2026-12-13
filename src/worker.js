@@ -140,14 +140,14 @@ var require_zoho_integration = __commonJS({
     var STOCK_LOCATION_ID_ENV = "ZOHO_LOCATION_ID";
     var ALLOWED_FLAVOURS = new Set(Object.keys(PRODUCT_NAMES));
     var OWNER_INVENTORY_PRODUCTS = Object.freeze({
-      "ELFA MASTER \xB7 Dark Cosmo": Object.freeze({ family: "ELFA MASTER", variant: "Dark Cosmo", sku: "ELFH01", expectedRetailPrice: 220, checkoutEnabled: true, nameHints: ["ELFA Master Dark Cosmo", "ELFA Master Dark Cosmo Kit", "ELFA Master Prefilled Pod Kit Dark Cosmo"] }),
-      "ELFA MASTER \xB7 Dusty Pink": Object.freeze({ family: "ELFA MASTER", variant: "Dusty Pink", sku: "ELFH02", expectedRetailPrice: 220, checkoutEnabled: true, nameHints: ["ELFA Master Dusty Pink", "ELFA Master Dusty Pink Kit", "ELFA Master Prefilled Pod Kit Dusty Pink"] }),
-      "ELFA MASTER \xB7 Black Knight": Object.freeze({ family: "ELFA MASTER", variant: "Black Knight", sku: "ELFH03", expectedRetailPrice: 220, checkoutEnabled: true, nameHints: ["ELFA Master Black Knight", "ELFA Master Black Knight Kit", "ELFA Master Prefilled Pod Kit Black Knight"] }),
-      "ELFA PRO \xB7 Grape": Object.freeze({ family: "ELFA PRO", variant: "Grape", sku: "ELFI03", expectedRetailPrice: 120, checkoutEnabled: true, nameHints: ["ELFA PRO Grape 50mg", "ELFA PRO Grape"] }),
-      "ELFA PRO \xB7 Peach Ice": Object.freeze({ family: "ELFA PRO", variant: "Peach Ice", sku: "ELFI06", expectedRetailPrice: 120, checkoutEnabled: true, nameHints: ["ELFA PRO Peach Ice 50mg", "ELFA PRO Peach Ice"] }),
-      "ELFA PRO \xB7 Watermelon": Object.freeze({ family: "ELFA PRO", variant: "Watermelon", sku: "ELFI08", expectedRetailPrice: 120, checkoutEnabled: true, nameHints: ["ELFA PRO Watermelon 50mg", "ELFA PRO Watermelon"] }),
-      "ELFA PRO \xB7 Miami Mint": Object.freeze({ family: "ELFA PRO", variant: "Miami Mint", sku: "ELFI09", expectedRetailPrice: 120, checkoutEnabled: true, nameHints: ["ELFA PRO Miami Mint 50mg", "ELFA PRO Miami Mint"] }),
-      "ELFA PRO \xB7 Spearmint": Object.freeze({ family: "ELFA PRO", variant: "Spearmint", sku: "ELFI02", expectedRetailPrice: 120, checkoutEnabled: true, nameHints: ["ELFA PRO Spearmint 50mg", "ELFA PRO Spearmint"] })
+      "ELFA MASTER \xB7 Dark Cosmo": Object.freeze({ family: "ELFA MASTER", variant: "Dark Cosmo", sku: "ELFH01", expectedRetailPrice: 200, checkoutEnabled: true, nameHints: ["ELFA Master Dark Cosmo", "ELFA Master Dark Cosmo Kit", "ELFA Master Prefilled Pod Kit Dark Cosmo"] }),
+      "ELFA MASTER \xB7 Dusty Pink": Object.freeze({ family: "ELFA MASTER", variant: "Dusty Pink", sku: "ELFH02", expectedRetailPrice: 200, checkoutEnabled: true, nameHints: ["ELFA Master Dusty Pink", "ELFA Master Dusty Pink Kit", "ELFA Master Prefilled Pod Kit Dusty Pink"] }),
+      "ELFA MASTER \xB7 Black Knight": Object.freeze({ family: "ELFA MASTER", variant: "Black Knight", sku: "ELFH03", expectedRetailPrice: 200, checkoutEnabled: true, nameHints: ["ELFA Master Black Knight", "ELFA Master Black Knight Kit", "ELFA Master Prefilled Pod Kit Black Knight"] }),
+      "ELFA PRO \xB7 Grape": Object.freeze({ family: "ELFA PRO", variant: "Grape", sku: "ELFI03", expectedRetailPrice: 100, checkoutEnabled: true, nameHints: ["ELFA PRO Grape 50mg", "ELFA PRO Grape"] }),
+      "ELFA PRO \xB7 Peach Ice": Object.freeze({ family: "ELFA PRO", variant: "Peach Ice", sku: "ELFI06", expectedRetailPrice: 100, checkoutEnabled: true, nameHints: ["ELFA PRO Peach Ice 50mg", "ELFA PRO Peach Ice"] }),
+      "ELFA PRO \xB7 Watermelon": Object.freeze({ family: "ELFA PRO", variant: "Watermelon", sku: "ELFI08", expectedRetailPrice: 100, checkoutEnabled: true, nameHints: ["ELFA PRO Watermelon 50mg", "ELFA PRO Watermelon"] }),
+      "ELFA PRO \xB7 Miami Mint": Object.freeze({ family: "ELFA PRO", variant: "Miami Mint", sku: "ELFI09", expectedRetailPrice: 100, checkoutEnabled: true, nameHints: ["ELFA PRO Miami Mint 50mg", "ELFA PRO Miami Mint"] }),
+      "ELFA PRO \xB7 Spearmint": Object.freeze({ family: "ELFA PRO", variant: "Spearmint", sku: "ELFI02", expectedRetailPrice: 100, checkoutEnabled: true, nameHints: ["ELFA PRO Spearmint 50mg", "ELFA PRO Spearmint"] })
     });
     var BC_CHECKOUT_KEYS_BY_FLAVOUR = Object.freeze({
       "Blueberry Mint": "bc10000:blueberry-mint",
@@ -162,14 +162,14 @@ var require_zoho_integration = __commonJS({
       "bc10000:blue-razz-ice": Object.freeze({ family: "BC10000", variant: "Blue Razz Ice", inventoryLabel: "BC10000 \xB7 Blue Razz Ice", displayName: "ELFBAR BC10000 \xB7 Blue Razz Ice", unitPrice: 300 }),
       "bc10000:strawberry-kiwi-ice": Object.freeze({ family: "BC10000", variant: "Strawberry Kiwi Ice", inventoryLabel: "BC10000 \xB7 Strawberry Kiwi Ice", displayName: "ELFBAR BC10000 \xB7 Strawberry Kiwi Ice", unitPrice: 300 }),
       "bc10000:watermelon-ice": Object.freeze({ family: "BC10000", variant: "Watermelon Ice", inventoryLabel: "BC10000 \xB7 Watermelon Ice", displayName: "ELFBAR BC10000 \xB7 Watermelon Ice", unitPrice: 300 }),
-      "elfa-master:dark-cosmo": Object.freeze({ family: "ELFA MASTER", variant: "Dark Cosmo", inventoryLabel: "ELFA MASTER \xB7 Dark Cosmo", displayName: "ELFA MASTER \xB7 Dark Cosmo + Miami Mint", unitPrice: 220 }),
-      "elfa-master:dusty-pink": Object.freeze({ family: "ELFA MASTER", variant: "Dusty Pink", inventoryLabel: "ELFA MASTER \xB7 Dusty Pink", displayName: "ELFA MASTER \xB7 Dusty Pink + Peach Ice", unitPrice: 220 }),
-      "elfa-master:black-knight": Object.freeze({ family: "ELFA MASTER", variant: "Black Knight", inventoryLabel: "ELFA MASTER \xB7 Black Knight", displayName: "ELFA MASTER \xB7 Black Knight + Pink Lemonade", unitPrice: 220 }),
-      "elfa-pro:grape": Object.freeze({ family: "ELFA PRO", variant: "Grape", inventoryLabel: "ELFA PRO \xB7 Grape", displayName: "ELFA PRO \xB7 Grape \xB7 2-pod pack", unitPrice: 120 }),
-      "elfa-pro:peach-ice": Object.freeze({ family: "ELFA PRO", variant: "Peach Ice", inventoryLabel: "ELFA PRO \xB7 Peach Ice", displayName: "ELFA PRO \xB7 Peach Ice \xB7 2-pod pack", unitPrice: 120 }),
-      "elfa-pro:watermelon": Object.freeze({ family: "ELFA PRO", variant: "Watermelon", inventoryLabel: "ELFA PRO \xB7 Watermelon", displayName: "ELFA PRO \xB7 Watermelon \xB7 2-pod pack", unitPrice: 120 }),
-      "elfa-pro:miami-mint": Object.freeze({ family: "ELFA PRO", variant: "Miami Mint", inventoryLabel: "ELFA PRO \xB7 Miami Mint", displayName: "ELFA PRO \xB7 Miami Mint \xB7 2-pod pack", unitPrice: 120 }),
-      "elfa-pro:spearmint": Object.freeze({ family: "ELFA PRO", variant: "Spearmint", inventoryLabel: "ELFA PRO \xB7 Spearmint", displayName: "ELFA PRO \xB7 Spearmint \xB7 2-pod pack", unitPrice: 120 })
+      "elfa-master:dark-cosmo": Object.freeze({ family: "ELFA MASTER", variant: "Dark Cosmo", inventoryLabel: "ELFA MASTER \xB7 Dark Cosmo", displayName: "ELFA MASTER \xB7 Dark Cosmo + Miami Mint", unitPrice: 200 }),
+      "elfa-master:dusty-pink": Object.freeze({ family: "ELFA MASTER", variant: "Dusty Pink", inventoryLabel: "ELFA MASTER \xB7 Dusty Pink", displayName: "ELFA MASTER \xB7 Dusty Pink + Peach Ice", unitPrice: 200 }),
+      "elfa-master:black-knight": Object.freeze({ family: "ELFA MASTER", variant: "Black Knight", inventoryLabel: "ELFA MASTER \xB7 Black Knight", displayName: "ELFA MASTER \xB7 Black Knight + Pink Lemonade", unitPrice: 200 }),
+      "elfa-pro:grape": Object.freeze({ family: "ELFA PRO", variant: "Grape", inventoryLabel: "ELFA PRO \xB7 Grape", displayName: "ELFA PRO \xB7 Grape \xB7 2-pod pack", unitPrice: 100 }),
+      "elfa-pro:peach-ice": Object.freeze({ family: "ELFA PRO", variant: "Peach Ice", inventoryLabel: "ELFA PRO \xB7 Peach Ice", displayName: "ELFA PRO \xB7 Peach Ice \xB7 2-pod pack", unitPrice: 100 }),
+      "elfa-pro:watermelon": Object.freeze({ family: "ELFA PRO", variant: "Watermelon", inventoryLabel: "ELFA PRO \xB7 Watermelon", displayName: "ELFA PRO \xB7 Watermelon \xB7 2-pod pack", unitPrice: 100 }),
+      "elfa-pro:miami-mint": Object.freeze({ family: "ELFA PRO", variant: "Miami Mint", inventoryLabel: "ELFA PRO \xB7 Miami Mint", displayName: "ELFA PRO \xB7 Miami Mint \xB7 2-pod pack", unitPrice: 100 }),
+      "elfa-pro:spearmint": Object.freeze({ family: "ELFA PRO", variant: "Spearmint", inventoryLabel: "ELFA PRO \xB7 Spearmint", displayName: "ELFA PRO \xB7 Spearmint \xB7 2-pod pack", unitPrice: 100 })
     });
     var CHECKOUT_PRODUCT_KEYS = Object.freeze(Object.keys(CHECKOUT_PRODUCTS));
     function checkoutProductDefinition(productKey, priceOverrides = {}) {

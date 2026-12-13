@@ -31,7 +31,7 @@ const ownerJs=read('public/owner.js');
 const productStatus=read('public/product-status.js');
 const pkg=JSON.parse(read('package.json'));
 
-must(worker.includes('expectedRetailPrice: 220') && worker.includes('expectedRetailPrice: 120') && worker.includes('unitPrice: 220') && worker.includes('unitPrice: 120'),'Worker ELFA prices are R220 and R120');
+must(worker.includes('expectedRetailPrice: 200') && worker.includes('expectedRetailPrice: 100') && worker.includes('unitPrice: 200') && worker.includes('unitPrice: 100'),'Worker ELFA prices are R200 and R100');
 
 must(worker.includes('var PRODUCT_PRICE_ZAR = 300;'),'BC10000 backend price remains R300');
 
@@ -123,13 +123,13 @@ must(
 );
 
 must(
-  html.includes('<option value="ELFA_MASTER">ELFA MASTER — R220.00</option>'),
-  'ELFA MASTER is selectable in shop at R220'
+  html.includes('<option value="ELFA_MASTER">ELFA MASTER — R200.00</option>'),
+  'ELFA MASTER is selectable in shop at R200'
 );
 
 must(
-  html.includes('<option value="ELFA_PRO">ELFA PRO — R120.00 · 2-pod pack</option>'),
-  'ELFA PRO is selectable in shop at R120'
+  html.includes('<option value="ELFA_PRO">ELFA PRO — R100.00 · 2-pod pack</option>'),
+  'ELFA PRO is selectable in shop at R100'
 );
 
 must(
@@ -211,9 +211,9 @@ must(
   'Shop page loads the V35.34.26 stylesheet cache'
 );
 must(
-  master.includes('data-product-price-family="ELFA MASTER">R220.00') &&
-  master.includes('data-product-price-family="ELFA PRO">R120.00'),
-  'ELFA MASTER page shows R220 and ELFA PRO cross-sell shows R120'
+  master.includes('data-product-price-family="ELFA MASTER">R200.00') &&
+  master.includes('data-product-price-family="ELFA PRO">R100.00'),
+  'ELFA MASTER page shows R200 and ELFA PRO cross-sell shows R100'
 );
 
 must(
@@ -225,9 +225,9 @@ must(
 );
 
 must(
-  elfaPro.includes('data-product-price-family="ELFA PRO">R120.00') &&
+  elfaPro.includes('data-product-price-family="ELFA PRO">R100.00') &&
   !elfaPro.includes('R150.00'),
-  'ELFA PRO range page shows R120 across its price references'
+  'ELFA PRO range page shows R100 across its price references'
 );
 
 must(
@@ -236,7 +236,7 @@ must(
 );
 
 must(
-  elfbar.includes('data-product-price-family="ELFA MASTER">R220.00') &&
+  elfbar.includes('data-product-price-family="ELFA MASTER">R200.00') &&
   !elfbar.includes('R250.00'),
   'ELFBAR landing page shows the revised ELFA MASTER price'
 );
